@@ -1,0 +1,2 @@
+id,label_en,label_zh,category_en,category_zh,description_en,description_zh,roles_json,intents_json,evidence_ids_json,synthetic,visibility,source_id,curator,reviewed_at
+DEMO-IMPORT-001,Example learning node,示例学习节点,Learning,学习,An import-only synthetic class.,仅用于导入演示的合成分类。,"[\"learning\"]","[\"education\"]","[\"SYN-001\"]",true,private,SYN-001,import-review-required,unreviewed

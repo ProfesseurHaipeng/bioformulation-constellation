@@ -95,6 +95,11 @@ a {
   padding: 36px clamp(16px, 4vw, 64px) 48px;
 }
 
+.data-tools-row { display: flex; gap: 1rem; flex-wrap: wrap; align-items: end; }
+.search-field, .import-field { display: grid; gap: .35rem; flex: 1 1 16rem; color: var(--muted-foreground); font-size: .85rem; }
+.search-field input, .import-field input { min-height: 2.6rem; border: 1px solid var(--border); border-radius: .65rem; padding: .55rem .7rem; background: var(--card); color: var(--foreground); }
+.import-preview { min-height: 1.5rem; margin-top: .65rem; color: var(--muted-foreground); font-size: .85rem; }
+
 .hero {
   display: flex;
   align-items: flex-start;

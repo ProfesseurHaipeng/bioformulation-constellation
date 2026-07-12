@@ -1,4 +1,4 @@
-# Exact v0.1 public release tree. Update intentionally when reviewed files change.
+# Exact public release tree. Update intentionally when reviewed files change.
 .github/ISSUE_TEMPLATE/bug.yml
 .github/ISSUE_TEMPLATE/config.yml
 .github/ISSUE_TEMPLATE/knowledge-assertion.yml
@@ -8,6 +8,7 @@
 .github/workflows/pages.yml
 .github/workflows/release-audit.yml
 .gitignore
+db/migrations/001_initial.sql
 CHANGELOG.md
 CITATION.cff
 CODE_OF_CONDUCT.md
@@ -19,6 +20,7 @@ docs/KNOWLEDGE_MODEL.md
 docs/ROADMAP.md
 docs/SAFETY_BOUNDARY.md
 docs/SOURCES.md
+examples/imports/synthetic-nodes.csv
 index.html
 package-lock.json
 package.json
@@ -27,6 +29,7 @@ public/sitemap.xml
 schema/knowledge.schema.json
 scripts/check-built-bundle.mjs
 scripts/check-public-scope.mjs
+scripts/knowledge-db.mjs
 scripts/release-manifest.txt
 scripts/validate-knowledge.mjs
 src/data/catalog.json

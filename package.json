@@ -13,6 +13,11 @@
     "check:knowledge": "node scripts/validate-knowledge.mjs",
     "check:public": "node scripts/check-public-scope.mjs",
     "check:bundle": "node scripts/check-built-bundle.mjs",
+    "db:init": "node scripts/knowledge-db.mjs init",
+    "db:stats": "node scripts/knowledge-db.mjs stats",
+    "db:seed": "node scripts/knowledge-db.mjs seed",
+    "db:import": "node scripts/knowledge-db.mjs import",
+    "db:export": "node scripts/knowledge-db.mjs export",
     "check": "npm run typecheck && npm run test:coverage && npm run check:knowledge && npm run check:public && npm run build && npm run check:bundle"
   },
   "devDependencies": {
