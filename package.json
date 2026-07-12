@@ -1,0 +1,28 @@
+{
+  "name": "bioformulation-constellation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "check:knowledge": "node scripts/validate-knowledge.mjs",
+    "check:public": "node scripts/check-public-scope.mjs",
+    "check:bundle": "node scripts/check-built-bundle.mjs",
+    "check": "npm run typecheck && npm run test:coverage && npm run check:knowledge && npm run check:public && npm run build && npm run check:bundle"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "4.1.10",
+    "ajv": "8.20.0",
+    "typescript": "7.0.2",
+    "vite": "8.1.4",
+    "vitest": "4.1.10"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

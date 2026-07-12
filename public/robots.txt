@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://professeurhaipeng.github.io/bioformulation-constellation/sitemap.xml

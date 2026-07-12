@@ -1,0 +1,65 @@
+name: Propose a synthetic assertion
+description: Propose a synthetic educational relationship for the v0.1 engine.
+title: "[knowledge] "
+labels: [knowledge-review]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        v0.1 accepts synthetic assertions only. Do not submit formulas, ratios, quantities, process instructions, trade secrets, unpublished results, personal data, or confidential documents.
+  - type: input
+    id: subject
+    attributes:
+      label: Synthetic subject identifier
+      description: Use an invented uppercase ID; do not name a proprietary material.
+    validations:
+      required: true
+  - type: input
+    id: object
+    attributes:
+      label: Synthetic object identifier
+    validations:
+      required: true
+  - type: dropdown
+    id: predicate
+    attributes:
+      label: Proposed relationship
+      options:
+        - Explore
+        - Needs additional context
+        - Soft conflict for explicit review
+        - Demo-only hard block
+    validations:
+      required: true
+  - type: textarea
+    id: conditions
+    attributes:
+      label: Applicable conditions
+      description: State medium/phase, pH, temperature, material grade/form, intended use, and relevant ranges without providing a full formulation.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Synthetic evidence record or public design reference
+    validations:
+      required: true
+  - type: input
+    id: licence
+    attributes:
+      label: Record-level licence
+    validations:
+      required: true
+  - type: textarea
+    id: uncertainty
+    attributes:
+      label: Uncertainty and verification action
+    validations:
+      required: true
+  - type: checkboxes
+    id: boundary
+    attributes:
+      label: Public-data confirmation
+      options:
+        - label: I have not included a real formula, ratio, quantity, process sequence, confidential record, personal data, or trade secret.
+          required: true

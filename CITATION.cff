@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software or its knowledge schema, please cite it."
+title: "BioFormulation Constellation"
+type: software
+authors:
+  - family-names: "Haipeng"
+    given-names: "Professeur"
+repository-code: "https://github.com/ProfesseurHaipeng/bioformulation-constellation"
+url: "https://professeurhaipeng.github.io/bioformulation-constellation/"
+version: 0.1.0
+date-released: 2026-07-12
+license: MIT
