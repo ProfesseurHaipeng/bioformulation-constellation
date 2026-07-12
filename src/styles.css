@@ -96,9 +96,9 @@ a {
 }
 
 .data-tools-row { display: flex; gap: 1rem; flex-wrap: wrap; align-items: end; }
-.search-field, .import-field { display: grid; gap: .35rem; flex: 1 1 16rem; color: var(--muted-foreground); font-size: .85rem; }
-.search-field input, .import-field input { min-height: 2.6rem; border: 1px solid var(--border); border-radius: .65rem; padding: .55rem .7rem; background: var(--card); color: var(--foreground); }
-.import-preview { min-height: 1.5rem; margin-top: .65rem; color: var(--muted-foreground); font-size: .85rem; }
+.search-field, .import-field { display: grid; gap: .35rem; flex: 1 1 16rem; color: var(--muted); font-size: .85rem; }
+.search-field input, .import-field input { min-height: 2.6rem; border: 1px solid var(--border); border-radius: .65rem; padding: .55rem .7rem; background: var(--surface-strong); color: var(--foreground); }
+.import-preview { min-height: 1.5rem; margin-top: .65rem; color: var(--muted); font-size: .85rem; }
 
 .hero {
   display: flex;
@@ -201,7 +201,7 @@ h3 {
 
 main {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(270px, 0.32fr);
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.35fr);
   gap: 18px;
   align-items: start;
 }
@@ -278,8 +278,8 @@ main {
 .graph-stage {
   position: relative;
   container-type: inline-size;
-  height: clamp(560px, 59vw, 720px);
-  min-height: 560px;
+  height: clamp(640px, 68vw, 840px);
+  min-height: 640px;
   overflow: hidden;
   border-block: 1px solid var(--border);
   background-image:
@@ -310,8 +310,8 @@ main {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(44vw, 420px);
-  height: min(44vw, 420px);
+  width: min(48vw, 520px);
+  height: min(48vw, 520px);
   border: 1px solid color-mix(in srgb, var(--selected) 18%, transparent);
   border-radius: 50%;
   content: "";
@@ -357,8 +357,8 @@ main {
   top: 50%;
   left: 50%;
   display: grid;
-  width: 108px;
-  height: 108px;
+  width: 128px;
+  height: 128px;
   place-items: center;
   border: 1px solid color-mix(in srgb, var(--selected) 42%, transparent);
   border-radius: 50%;
@@ -819,7 +819,8 @@ footer p {
   }
 
   .graph-stage {
-    height: 760px;
+    height: 820px;
+    min-height: 820px;
   }
 
   .graph-core {
