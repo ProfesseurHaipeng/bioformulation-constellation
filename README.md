@@ -66,6 +66,20 @@ Run the complete validation suite:
 npm run check
 ```
 
+## Database and import workflow
+
+The repository now includes a local SQLite knowledge store for larger, reviewable catalogs. It is deliberately local: GitHub Pages receives only a reviewed, synthetic public snapshot, and browser imports are preview-only in memory.
+
+```bash
+npm run db:init -- --db .local/knowledge.sqlite
+npm run db:seed -- --db .local/knowledge.sqlite
+npm run db:import -- --db .local/knowledge.sqlite --file examples/imports/synthetic-nodes.csv --mode dry-run
+npm run db:import -- --db .local/knowledge.sqlite --file examples/imports/synthetic-nodes.csv --mode commit
+npm run db:stats -- --db .local/knowledge.sqlite
+```
+
+Imports are rejected when they contain formula, quantity, ratio, CAS/INCI, supplier, or other material-identity fields. Every committed run records a checksum and row counts. Use the page's import control to preview JSON/CSV before deciding what to curate locally; no file is uploaded or persisted by the site.
+
 ## Knowledge contribution boundary
 
 Real assertions are intentionally **not** part of v0.1. A future reviewed assertion must include:

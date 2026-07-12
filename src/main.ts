@@ -28,6 +28,7 @@ let locale: Locale = "en";
 let selectedIds: string[] = [];
 let inspectedId = "BASE-A";
 let announcement = "";
+let catalogQuery = "";
 
 const copy = {
   en: {
@@ -77,6 +78,13 @@ const copy = {
     relation: "Related to",
     action: "Next action",
     noSelection: "No nodes selected",
+    dataToolsTitle: "Catalog tools",
+    dataToolsHint: "Search the bundled catalog or preview a local JSON/CSV import. Nothing is uploaded or stored.",
+    searchLabel: "Search nodes",
+    importLabel: "Preview import",
+    importEmpty: "No file selected.",
+    importSummary: (rows: number, errors: number) => `Preview: ${rows} rows · ${errors} rejected`,
+    importError: "This file is not a supported JSON/CSV catalog.",
     footer:
       "Open-source interaction engine and synthetic taxonomy. Real assertions require conditions, provenance, licence, curator review, and evidence.",
   },
@@ -126,6 +134,13 @@ const copy = {
     relation: "关联节点",
     action: "下一步",
     noSelection: "尚未选择节点",
+    dataToolsTitle: "知识库工具",
+    dataToolsHint: "搜索内置目录，或预览本地 JSON/CSV 导入。文件不会上传，也不会写入浏览器存储。",
+    searchLabel: "搜索节点",
+    importLabel: "预览导入",
+    importEmpty: "尚未选择文件。",
+    importSummary: (rows: number, errors: number) => `预览：${rows} 行 · ${errors} 行拒绝`,
+    importError: "文件不是受支持的 JSON/CSV 知识目录。",
     footer: "开源交互引擎与合成分类体系。真实断言必须包含条件、溯源、许可、审核人和证据。",
   },
 } as const;
@@ -184,6 +199,14 @@ app.innerHTML = `
     </header>
 
     <main>
+      <section class="data-tools" aria-labelledby="data-tools-title">
+        <div class="section-heading"><div><h2 id="data-tools-title"></h2><p id="data-tools-hint"></p></div></div>
+        <div class="data-tools-row">
+          <label class="search-field" for="catalog-search"><span id="search-label"></span><input id="catalog-search" type="search" autocomplete="off" /></label>
+          <label class="import-field" for="catalog-import"><span id="import-label"></span><input id="catalog-import" type="file" accept=".json,.csv,application/json,text/csv" /></label>
+        </div>
+        <div id="import-preview" class="import-preview" role="status" aria-live="polite"></div>
+      </section>
       <section class="graph-section" aria-labelledby="graph-title">
         <div class="section-heading">
           <div>
@@ -520,9 +543,15 @@ function renderInsight(): void {
 function renderList(classified: ClassifiedNode[]): void {
   const target = document.querySelector<HTMLElement>("#state-list");
   if (!target) return;
+  const query = catalogQuery.trim().toLocaleLowerCase();
+  const filtered = classified.filter((item) => {
+    if (!query) return true;
+    return [item.node.id, localize(item.node.label), localize(item.node.category), localize(item.node.description)]
+      .join(" ").toLocaleLowerCase().includes(query);
+  });
   target.innerHTML = statusOrder
     .map((state) => {
-      const items = classified.filter((item) => item.state === state);
+      const items = filtered.filter((item) => item.state === state);
       if (items.length === 0) return "";
       return `<section><h3>${escapeHtml(labelForState(state))} <span>${items.length}</span></h3>
         <div>${items
@@ -553,6 +582,12 @@ function renderLanguageCopy(): void {
   setText("insight-title", copy[locale].insightTitle);
   setText("list-title", copy[locale].listTitle);
   setText("list-hint", copy[locale].listHint);
+  setText("data-tools-title", copy[locale].dataToolsTitle);
+  setText("data-tools-hint", copy[locale].dataToolsHint);
+  setText("search-label", copy[locale].searchLabel);
+  setText("import-label", copy[locale].importLabel);
+  const search = document.querySelector<HTMLInputElement>("#catalog-search");
+  if (search && search.value !== catalogQuery) search.value = catalogQuery;
   setText("footer-copy", copy[locale].footer);
   document.documentElement.lang = locale === "zh" ? "zh-CN" : "en";
   document.title = `${copy[locale].title} · Professeur Haipeng`;
@@ -691,6 +726,27 @@ document.querySelector("#clear-selection")?.addEventListener("click", () => {
   selectedIds = [];
   announcement = copy[locale].noSelection;
   renderAll();
+});
+
+document.querySelector("#catalog-search")?.addEventListener("input", (event) => {
+  catalogQuery = (event.target as HTMLInputElement).value;
+  renderList(classifyNodes(catalog, selectedIds));
+});
+
+document.querySelector("#catalog-import")?.addEventListener("change", async (event) => {
+  const file = (event.target as HTMLInputElement).files?.[0];
+  const target = document.querySelector<HTMLElement>("#import-preview");
+  if (!target) return;
+  if (!file) { target.textContent = copy[locale].importEmpty; return; }
+  try {
+    const text = await file.text();
+    const parsed = file.name.toLowerCase().endsWith(".csv")
+      ? text.split(/\r?\n/).filter(Boolean).slice(1)
+      : (JSON.parse(text).rows ?? JSON.parse(text).nodes ?? JSON.parse(text));
+    const rows = Array.isArray(parsed) ? parsed : [];
+    const errors = rows.filter((row) => /(?:percentage|percent|quantity|amount|ratio|recipe|formula|配方|比例|浓度|投料|用量|cas|inci|supplier|供应商)/i.test(JSON.stringify(row))).length;
+    target.innerHTML = `<strong>${escapeHtml(file.name)}</strong> · ${escapeHtml(copy[locale].importSummary(rows.length, errors))}`;
+  } catch { target.textContent = copy[locale].importError; }
 });
 
 document.querySelector(".language-switch")?.addEventListener("click", (event) => {

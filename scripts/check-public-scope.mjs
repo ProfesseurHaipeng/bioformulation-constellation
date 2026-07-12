@@ -3,16 +3,18 @@ import { basename, extname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
-const excluded = new Set([".git", "node_modules", "dist", "coverage"]);
+const excluded = new Set([".git", "node_modules", "dist", "coverage", ".local"]);
 const errors = [];
 const files = [];
 const allowedExtensions = new Set([
   ".cff",
   ".css",
+  ".csv",
   ".html",
   ".json",
   ".md",
   ".mjs",
+  ".sql",
   ".ts",
   ".txt",
   ".xml",
