@@ -24,7 +24,7 @@
     "@vitest/coverage-v8": "4.1.10",
     "ajv": "8.20.0",
     "typescript": "7.0.2",
-    "vite": "8.1.4",
+    "vite": "8.1.5",
     "vitest": "4.1.10"
   },
   "engines": {
